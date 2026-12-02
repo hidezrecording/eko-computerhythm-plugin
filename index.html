@@ -342,25 +342,7 @@ footer .credits{margin-top:14px;font-size:12px;line-height:1.6;color:#96794e;max
       <h2>Join the early access list.</h2>
       <p class="signup-intro">Enter your name, email and platform. Once the form is received, the download area opens below.</p>
 
-      <form id="signup-form" action="#" method="post">
-        <div class="field">
-          <label for="name">Name</label>
-          <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
-        </div>
-        <div class="field">
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-        </div>
-        <fieldset class="field" style="border:0;padding:0;margin-left:0;margin-right:0">
-          <legend class="legend">Platform</legend>
-          <div class="radios">
-            <label class="radio"><input type="radio" name="platform" value="macOS" required> Mac</label>
-            <label class="radio"><input type="radio" name="platform" value="Windows" required> Windows</label>
-          </div>
-        </fieldset>
-        <button class="btn btn-primary submit" type="submit">Unlock downloads</button>
-        <div class="status" id="form-status" role="status" aria-live="polite"></div>
-      </form>
+      <script async data-uid="58c2c9e5fe" src="https://bitey-plug-ins.kit.com/58c2c9e5fe/index.js"></script>
 
       <div class="downloads" id="downloads" aria-live="polite">
         <h3>Your early access download</h3>
@@ -409,22 +391,14 @@ footer .credits{margin-top:14px;font-size:12px;line-height:1.6;color:#96794e;max
     reveals.forEach(function(el){ el.classList.add('in'); });
   }
 
-  var form = document.getElementById('signup-form');
-  var status = document.getElementById('form-status');
   var downloads = document.getElementById('downloads');
   var macDownloads = document.getElementById('macDownloads');
   var windowsDownloads = document.getElementById('windowsDownloads');
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var selected = form.querySelector('input[name="platform"]:checked');
-    var platform = selected ? selected.value : '';
-    macDownloads.classList.toggle('show', platform === 'macOS');
-    windowsDownloads.classList.toggle('show', platform === 'Windows');
+  if (new URLSearchParams(window.location.search).get('joined') === '1') {
+    macDownloads.classList.add('show');
+    windowsDownloads.classList.add('show');
     downloads.classList.add('show');
-    status.textContent = 'Grazie! You are on the list — the download area is open below.';
-    status.classList.add('show');
-    downloads.scrollIntoView({behavior:'smooth', block:'nearest'});
-  });
+  }
 })();
 </script>
 </body>
